@@ -27,7 +27,6 @@ selected_papers: true
 selected_paper_keys:
   - zhao2026autoregressive
   - zhao2026impact
-  - zhang2026failure
   - xie2026diffusion
 social: true
 latest_posts:

@@ -73,12 +73,11 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       assert.equal(await page.locator("#news, .news").count(), 0);
       assert.equal(await page.locator("#publications .equal-contribution-note").count(), 1);
       assert.equal((await page.locator("#about").innerText()).split("† Equal contribution").length - 1, 1);
-      assert.equal(await page.locator(".publications li").count(), preview ? 5 : 4);
+      assert.equal(await page.locator(".publications li").count(), preview ? 4 : 3);
       assert.deepEqual(await page.locator(".selected-publications .row > div[id]").evaluateAll((els) => els.map((el) => el.id)), [
         "zhao2026autoregressive",
         "zhao2026impact",
         ...(preview ? ["local_preview"] : []),
-        "zhang2026failure",
         "xie2026diffusion",
       ]);
       assert.equal(await page.locator(".projects .project-item").count(), 3);
@@ -155,15 +154,15 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       }
     }
     if (route === "/publications/") {
-      assert.equal(await page.locator(".publication-text-entry").count(), 6);
+      assert.equal(await page.locator(".publication-text-entry").count(), 5);
       assert.equal(await page.locator("article img, article picture").count(), 0);
-      assert.equal(await page.locator(".publication-authors strong").count(), 6);
+      assert.equal(await page.locator(".publication-authors strong").count(), 5);
       await checkPublicationButtons(page.locator(".publication-text-entry"));
       await page.locator("#bibsearch").fill("material-aware");
       await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 1);
       assert(await page.locator("#zhao2026impact").isVisible());
       await page.locator("#bibsearch").fill("");
-      await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 6);
+      await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 5);
     }
     if (!preview || route !== "/") assert(!/Differentiable Phase.Field|Shuheng|local_preview/.test(await page.content()));
     results.push({ device, route, ...state });
@@ -182,6 +181,7 @@ for (const [from, to] of [
   ["/resume", "/cv/"],
   ["/resume-json", "/cv/"],
   ["/portfolio/", "/projects/"],
+  ["/publication/2026-04-01-physics-constrained-neural-networks-for-high-fidelity-composite-failure-envelopes", "/publications/"],
   ["/news/", "/"],
   ["/news/2025-07-18/", "/"],
   ["/news/2026-01-28/", "/"],
