@@ -13,6 +13,8 @@ plain = ->(text) { text.gsub(/\s+/, ' ').strip }
 errors << 'News must not appear on the homepage' unless home.css('#news, .news').empty?
 errors << 'Expected three selected papers' unless home.css('.publications li').size == 3
 errors << 'Expected three homepage projects' unless home.css('.projects .project-item').size == 3
+projects_link = home.at_css('#projects a[href="/projects/"]')
+errors << 'Missing Software & Projects link or legacy anchor' unless projects_link && plain.call(projects_link.text) == 'Software & Projects'
 manifest['projects'].each do |project|
   errors << "Missing original project repository: #{project['url']}" unless home.css('.projects a').any? { |link| link['href'] == project['url'] }
 end
@@ -40,11 +42,13 @@ end
 end
 publications = documents.fetch("#{site}/publications/index.html")
 expected_keys = %w[zhao2026autoregressive zhao2026impact xie2026diffusion zhang2026failure jin2026generative zhang2026phasefield]
-selected_keys = home.css('.selected-publications .row > div[id]').map { |entry| entry['id'] }
+selected_entries = home.css('.selected-publications .row > div[id]')
+selected_keys = selected_entries.map { |entry| entry['id'] }
 errors << 'Selected papers are missing or out of order' unless selected_keys == %w[zhao2026autoregressive zhao2026impact xie2026diffusion]
-(home.css('.selected-publications .row > div[id]') + publications.css('.publication-text-entry')).each do |entry|
+(selected_entries + publications.css('.publication-text-entry')).each do |entry|
   links = entry.css('.links a')
-  errors << "Inconsistent publication buttons: #{entry['id']}" unless links.map { |link| plain.call(link.text) } == %w[DOI BIB PDF]
+  labels = selected_entries.include?(entry) ? %w[DOI PDF Code BibTeX] : %w[DOI BIB PDF]
+  errors << "Inconsistent publication buttons: #{entry['id']}" unless links.map { |link| plain.call(link.text) } == labels
   errors << "Missing BibTeX panel: #{entry['id']}" unless entry.css('.bibtex.hidden').size == 1 && entry.at_css('.bibtex.hidden').text.include?('@article')
   pdf_path = links.find { |link| plain.call(link.text) == 'PDF' }&.[]('href')
   pdf_file = pdf_path && resolve.call(pdf_path)
@@ -54,7 +58,10 @@ errors << 'Public bibliography is incomplete or out of order' unless publication
 errors << 'Publications must have no thumbnails' unless publications.css('article img, article picture').empty?
 errors << 'Each public paper must highlight Dazhi Zhao' unless publications.css('.publication-authors strong').size == 6
 errors << 'Contribution explanation must appear once beside the heading' unless home.css('#publications .equal-contribution-note').size == 1 && plain.call(home.css('#about').text).scan('† Equal contribution').size == 1
-errors << 'Missing contribution markers' unless home.css('#zhao2026impact .author sup').size == 2
+errors << 'Missing contribution markers' unless home.css('#zhao2026impact .author sup').map(&:text) == %w[† † *]
+selected_entries.each do |entry|
+  errors << "Missing selected publication author markers: #{entry['id']}" unless entry.at_css('.author strong') && entry.css('.author sup').any? { |sup| sup.text == '*' }
+end
 %w[Keke Rui MIAS].each { |name| errors << "Missing Tongji relationship: #{name}" unless home.text.include?(name) }
 about_copy = plain.call(home.css('#about .about-copy').text)
 errors << 'Missing undergraduate introduction' unless about_copy.include?('a final-year undergraduate majoring in Engineering Mechanics at Tongji University')

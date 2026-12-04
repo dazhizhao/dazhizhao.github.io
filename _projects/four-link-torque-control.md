@@ -1,13 +1,13 @@
 ---
 layout: page
 title: Reinforcement Learning for Torque Control
-description: Learning torque control policies for a coupled four-link mechanical system.
+description: The project uses a mechanics simulator and soft actor-critic to train a joint-torque policy that guides a four-link manipulator to a target region.
 category: Reinforcement Learning
 importance: 2
 github: https://github.com/dazhizhao/Four-Link-Reinforcement-Learning-for-Torque-Control
 permalink: /projects/four-link-torque-control/
 ---
 
-Learning torque control policies for a coupled four-link mechanical system.
+{{ page.description }}
 
 [Repository](https://github.com/dazhizhao/Four-Link-Reinforcement-Learning-for-Torque-Control)

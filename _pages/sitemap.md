@@ -7,6 +7,6 @@ nav: false
 
 - [About](/)
 - [Publications](/publications/)
-- [Projects](/projects/)
+- [Software & Projects](/projects/)
 
 [XML Sitemap](/sitemap.xml)

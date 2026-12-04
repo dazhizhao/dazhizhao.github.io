@@ -19,18 +19,19 @@ async function loadLazyImages(page) {
   }
   await page.evaluate(() => window.scrollTo(0, 0));
 }
-async function checkPublicationButtons(entries) {
+async function checkPublicationButtons(entries, labels) {
   for (const entry of await entries.all()) {
     const links = entry.locator(".links a");
-    assert.deepEqual(await links.allTextContents(), ["DOI", "BIB", "PDF"]);
+    assert.deepEqual(await links.allTextContents(), labels);
     const sizes = await links.evaluateAll((els) =>
       els.map((el) => ({ width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }))
     );
     assert(sizes.every((size) => Math.abs(size.width - sizes[0].width) < 1 && Math.abs(size.height - sizes[0].height) < 1));
-    await entry.getByRole("button", { name: "BIB", exact: true }).click();
+    const bibtexButton = entry.locator(".links .bibtex");
+    await bibtexButton.click();
     assert(await entry.locator(".bibtex.hidden").evaluate((panel) => panel.classList.contains("open")));
     assert.match(await entry.locator(".bibtex.hidden").innerText(), /@article/);
-    await entry.getByRole("button", { name: "BIB", exact: true }).click();
+    await bibtexButton.click();
     assert(!(await entry.locator(".bibtex.hidden").evaluate((panel) => panel.classList.contains("open"))));
   }
 }
@@ -69,6 +70,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
     assert.equal(state.background, "rgb(255, 255, 255)", `${device} ${route}: background`);
     assert.deepEqual(state.brokenImages, [], `${device} ${route}: images`);
     assert(!state.nav.some((s) => /^(CV|Blog|News)$/.test(s)), "CV, Blog, and News must not appear in navigation");
+    assert(state.nav.some((label) => label.replace(/\s+\(current\)$/, "") === "Software & Projects"));
     if (route === "/") {
       assert.equal(await page.locator("#news, .news").count(), 0);
       assert.equal(await page.locator("#publications .equal-contribution-note").count(), 1);
@@ -81,22 +83,25 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
         "xie2026diffusion",
       ]);
       assert.equal(await page.locator(".projects .project-item").count(), 3);
-      await checkPublicationButtons(page.locator(".selected-publications .row > div[id]:not(#local_preview)"));
+      await checkPublicationButtons(page.locator(".selected-publications .row > div[id]:not(#local_preview)"), ["DOI", "PDF", "Code", "BibTeX"]);
       const portrait = await page.locator(".profile img").boundingBox();
       assert.equal(Math.round(portrait.width), device === "mobile" ? 180 : 200);
       for (const image of await page.locator(".publications img.preview").all()) {
         const dimensions = await image.evaluate((img) => ({
           width: img.getBoundingClientRect().width,
           height: img.getBoundingClientRect().height,
-          ratio: img.naturalWidth / img.naturalHeight,
+          fit: getComputedStyle(img).objectFit,
         }));
-        assert(Math.abs(dimensions.width / dimensions.ratio - dimensions.height) < 1, "Publication preview must preserve its aspect ratio");
+        assert(
+          Math.abs(dimensions.width - dimensions.height) < 1 && dimensions.fit === "contain",
+          "Publication preview must fit its square without cropping"
+        );
       }
       assert.match(
         await page.locator("#about .about-copy").innerText(),
         /a final-year undergraduate majoring in Engineering Mechanics at Tongji University[\s\S]*Rui Fan[\s\S]*at HKUST as a research intern/
       );
-      for (const title of ["Selected Publications", "Projects"]) assert(state.headings.some((heading) => heading.startsWith(title)));
+      for (const title of ["Selected Publications", "Software & Projects"]) assert(state.headings.some((heading) => heading.startsWith(title)));
       if (device === "desktop") {
         const spacing = await page.evaluate(() => {
           const profile = document.querySelector("#about .profile");
@@ -134,6 +139,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       }
     }
     if (route === "/" || route === "/projects/") {
+      assert(state.headings.includes("Software & Projects"));
       assert.deepEqual(
         await page
           .locator(".project-list-title")
@@ -157,7 +163,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       assert.equal(await page.locator(".publication-text-entry").count(), 6);
       assert.equal(await page.locator("article img, article picture").count(), 0);
       assert.equal(await page.locator(".publication-authors strong").count(), 6);
-      await checkPublicationButtons(page.locator(".publication-text-entry"));
+      await checkPublicationButtons(page.locator(".publication-text-entry"), ["DOI", "BIB", "PDF"]);
       await page.locator("#bibsearch").fill("material-aware");
       await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 1);
       assert(await page.locator("#zhao2026impact").isVisible());

@@ -1,10 +1,15 @@
+{% capture bibtex_button %}
+  {% if entry.bibtex_show %}
+    <a class="bibtex btn btn-sm z-depth-0" role="button">{% if include.selected %}BibTeX{% else %}BIB{% endif %}</a>
+  {% endif %}
+{% endcapture %}
 <div class="links">
   {% if entry.doi %}
     <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
   {% endif %}
-  {% if entry.bibtex_show %}
-    <a class="bibtex btn btn-sm z-depth-0" role="button">BIB</a>
-  {% endif %}
+  {% unless include.selected %}
+    {{ bibtex_button }}
+  {% endunless %}
   {% if entry.pdf %}
     {% if entry.pdf contains '://' %}
       <a href="{{ entry.pdf }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm z-depth-0" role="button">PDF</a>
@@ -18,6 +23,12 @@
         >PDF</a
       >
     {% endif %}
+  {% endif %}
+  {% if include.selected %}
+    {% if entry.code %}
+      <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+    {% endif %}
+    {{ bibtex_button }}
   {% endif %}
 </div>
 {% if entry.bibtex_show %}

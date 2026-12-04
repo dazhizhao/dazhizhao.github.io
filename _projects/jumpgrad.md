@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "JumpGrad: Differentiable Optimization through Stochastic Mechanics"
-description: An end-to-end control framework for stochastic stick-slip mechanics, connecting a learned controller with physical simulation and custom gradients while retaining hard discrete switching events.
+description: JumpGrad trains a vibration controller through a stick-slip simulator with discrete actuator switching, estimating gradients by finite differences with common random numbers.
 category: Research Software
 importance: 0
 github: https://github.com/dazhizhao/stochastic-stick-slip-tesseract

@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Projects
+title: Software & Projects
 permalink: /projects/
 description: ""
 nav: true

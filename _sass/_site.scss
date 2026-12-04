@@ -28,20 +28,26 @@
   }
 }
 
-.publications img.preview {
-  width: 100%;
-  height: auto;
-}
+.selected-publications {
+  .abbr figure {
+    margin: 0;
+  }
 
-.publications img.preview[src$="blank.svg"] {
-  box-shadow: none !important;
-}
+  img.preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
 
-.publications .author > em {
-  font-weight: 700;
-  font-style: normal;
-  border-bottom: none;
-  text-decoration: none;
+  img.preview[src$="blank.svg"] {
+    box-shadow: none !important;
+  }
+
+  .author > strong {
+    font-weight: 700;
+  }
 }
 
 .publications .links {
@@ -55,6 +61,11 @@
     margin: 0;
     text-align: center;
   }
+}
+
+.selected-publications ol.bibliography li .links a.btn {
+  padding-inline: 0.5rem;
+  text-transform: none;
 }
 
 .publications .bibtex.hidden {

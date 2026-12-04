@@ -68,13 +68,15 @@ layout: default
     {% if page.selected_papers %}
       <h2 id="publications" class="selected-heading">
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-        <small class="equal-contribution-note">† Equal contribution</small>
+        <small class="equal-contribution-note">† Equal contribution · * Corresponding author</small>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- Projects use the same list as the Projects page. -->
-    <h2 id="projects"><a href="{{ '/projects/' | relative_url }}" style="color: inherit">Projects</a></h2>
+    {% assign projects_page = site.pages | where: 'url', '/projects/' | first %}
+    <h2 id="projects">
+      <a href="{{ projects_page.url | relative_url }}" style="color: inherit">{{ projects_page.title | escape }}</a>
+    </h2>
     {% include project-list.liquid heading_level=3 %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
