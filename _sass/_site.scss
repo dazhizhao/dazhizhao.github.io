@@ -101,8 +101,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 200px;
   grid-template-areas: "copy profile";
-  column-gap: 60px;
+  column-gap: 6%;
   align-items: start;
+
+  @media (min-width: 992px) {
+    column-gap: 12.5%;
+  }
 }
 
 #about .about-copy {

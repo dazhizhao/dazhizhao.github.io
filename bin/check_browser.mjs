@@ -104,6 +104,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       for (const title of ["Selected Publications", "Software & Projects"]) assert(state.headings.some((heading) => heading.startsWith(title)));
       if (device === "desktop") {
         const spacing = await page.evaluate(() => {
+          const intro = document.querySelector("#about .about-intro").getBoundingClientRect();
           const profile = document.querySelector("#about .profile");
           const box = profile.getBoundingClientRect();
           const copy = document.querySelector("#about .about-copy");
@@ -118,10 +119,10 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
               if (rect.width) rightEdges.push(rect.right);
             }
           }
-          return { columnGap: box.left - copyBox.right, textGap: box.left - Math.max(...rightEdges) };
+          return { width: intro.width, columnGap: box.left - copyBox.right, textGap: box.left - Math.max(...rightEdges) };
         });
-        assert.equal(spacing.columnGap, 60);
-        assert(spacing.textGap >= 59, `All About text must stay in its column: ${spacing.textGap}`);
+        assert(Math.abs(spacing.columnGap - spacing.width * 0.125) < 1, "About column gap must use 12.5% of the desktop width");
+        assert(spacing.textGap >= spacing.columnGap - 1, `All About text must stay in its column: ${spacing.textGap}`);
       }
       await page.waitForFunction(() => Array.isArray(document.querySelector("ninja-keys")?.data));
       const searchItems = await page
