@@ -56,8 +56,9 @@ errors << 'Each public paper must highlight Dazhi Zhao' unless publications.css(
 errors << 'Contribution explanation must appear once beside the heading' unless home.css('#publications .equal-contribution-note').size == 1 && plain.call(home.css('#about').text).scan('† Equal contribution').size == 1
 errors << 'Missing contribution markers' unless home.css('#zhao2026impact .author sup').size == 2
 %w[Keke Rui MIAS].each { |name| errors << "Missing Tongji relationship: #{name}" unless home.text.include?(name) }
-errors << 'Missing undergraduate introduction' unless plain.call(home.text).include?('a final-year undergraduate at Tongji University')
-errors << 'Missing completed internship description' unless plain.call(home.text).include?('I previously worked as a research intern')
+about_copy = plain.call(home.css('#about .about-copy').text)
+errors << 'Missing undergraduate introduction' unless about_copy.include?('a final-year undergraduate majoring in Engineering Mechanics at Tongji University')
+errors << 'Missing completed internship description' unless about_copy.include?('at HKUST as a research intern')
 errors << 'Outdated academic status' if home.text.match?(/third.year|currently visiting|Visiting Student|January to September/i)
 news_paths = ['/news/'] + manifest['news'].map { |item| "/news/#{item['date']}/" } + %w[/news/2026-08-28/ /news/2026-09-17/ /news/2026-09/]
 news_paths.each do |path|

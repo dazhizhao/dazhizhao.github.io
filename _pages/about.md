@@ -33,12 +33,12 @@ latest_posts:
   enabled: false
 ---
 
-Hi! I’m Dazhi Zhao, a final-year undergraduate at [Tongji University](https://www.tongji.edu.cn/) majoring in Engineering Mechanics. I’m originally from [Xi’an](https://en.wikipedia.org/wiki/Xi%27an), one of the oldest cities in China.
+Hi! I am Dazhi Zhao.
 
-When it comes to research, what really excites me is the idea of turning the forward simulators we already have into tools for solving inverse problems.
+<p class="research-tagline">I study <em>mechanics</em> using computers.</p>
 
-My early work includes surrogate modeling and generative inverse design. More recently, I have been moving toward differentiable simulation, and I’ve become increasingly fascinated by using gradients to turn traditional forward simulators into tools for optimization, inference, and design.
+I am a final-year undergraduate majoring in Engineering Mechanics at [Tongji University](https://www.tongji.edu.cn/). I come from [Xi’an](https://en.wikipedia.org/wiki/Xi%27an), one of the oldest cities in China.
 
-Lately, I’ve been especially curious about differentiating through systems with stochasticity or discrete events, where useful gradients become much less straightforward.
+My research focuses on **inverse problems in computational mechanics**, with two main directions: **differentiable simulation** and **generative design**. I am particularly interested in differentiating through systems involving stochasticity or discrete events, and exploring new designs through generative models.
 
-At Tongji, I am fortunate to be advised by [Prof. Keke Tang](https://aero-mech.tongji.edu.cn/e7/61/c23511a255841/page.htm) (FCM Lab) and [Prof. Rui Fan](https://www.ruirangerfan.com/) ([MIAS Group](https://mias.group/)), working on data-driven modeling and generative inverse design. I previously worked as a research intern with [Prof. Tianju Xue](https://ce.hkust.edu.hk/people/tian-ju-xue-xuetianju) ([CMSL Group](https://cetxue.people.ust.hk/)) at [HKUST](https://hkust.edu.hk/), focusing on differentiable simulation for inverse problems in additive manufacturing.
+At Tongji, I am fortunate to be advised by [Prof. Keke Tang](https://aero-mech.tongji.edu.cn/e7/61/c23511a255841/page.htm) (FCM Lab) and [Prof. Rui Fan](https://www.ruirangerfan.com/) ([MIAS Group](https://mias.group/)). I was also fortunate to work with [Prof. Tianju Xue](https://ce.hkust.edu.hk/people/tian-ju-xue-xuetianju) ([CMSL Group](https://cetxue.people.ust.hk/)) at [HKUST](https://hkust.edu.hk/) as a research intern.

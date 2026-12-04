@@ -93,8 +93,8 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
         assert(Math.abs(dimensions.width / dimensions.ratio - dimensions.height) < 1, "Publication preview must preserve its aspect ratio");
       }
       assert.match(
-        await page.locator("#about .clearfix").innerText(),
-        /a final-year undergraduate at Tongji University[\s\S]*Rui Fan[\s\S]*I previously worked as a research intern[\s\S]*HKUST/
+        await page.locator("#about .about-copy").innerText(),
+        /a final-year undergraduate majoring in Engineering Mechanics at Tongji University[\s\S]*Rui Fan[\s\S]*at HKUST as a research intern/
       );
       for (const title of ["Selected Publications", "Projects"]) assert(state.headings.some((heading) => heading.startsWith(title)));
       if (device === "desktop") {
