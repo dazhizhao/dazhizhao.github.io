@@ -121,7 +121,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
           }
           return { width: intro.width, columnGap: box.left - copyBox.right, textGap: box.left - Math.max(...rightEdges) };
         });
-        assert(Math.abs(spacing.columnGap - spacing.width * 0.125) < 1, "About column gap must use 12.5% of the desktop width");
+        assert(Math.abs(spacing.columnGap - spacing.width * 0.09) < 1, "About column gap must use 9% of the desktop width");
         assert(spacing.textGap >= spacing.columnGap - 1, `All About text must stay in its column: ${spacing.textGap}`);
       }
       await page.waitForFunction(() => Array.isArray(document.querySelector("ninja-keys")?.data));
