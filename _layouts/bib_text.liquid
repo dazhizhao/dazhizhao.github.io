@@ -22,9 +22,7 @@
   </div>
   <div class="publication-venue">
     <em>{{ entry.journal }}</em>
-    {%- if entry.volume %}, {{ entry.volume }}{% endif %}
-    {%- if entry.pages %}, {{ entry.pages }}{% endif %}
-    {%- if entry.additional_info %}{{ entry.additional_info }}{% endif %} ({{ entry.year }}).
+    {%- if entry.year %} ({{ entry.year }}){% endif %}
   </div>
   {% if entry.equal_contribution == 'true' %}
     <div class="publication-note">† Equal contribution.</div>

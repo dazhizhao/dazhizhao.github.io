@@ -177,10 +177,10 @@
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}
-    {% if entry.location %}
+    {% if entry.type != 'article' and entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
     {% endif -%}
-    {% if entry.additional_info %}
+    {% if entry.type != 'article' and entry.additional_info %}
       {% capture entrytype %}{{ entrytype }}{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}{% endcapture %}
     {% endif %}
     {% capture hook_exists %}{% file_exists _includes/hook/bib.liquid %}{% endcapture %}
@@ -189,8 +189,6 @@
     {% endif %}
     <div class="periodical">
       {{- entrytype -}}
-      {%- if entry.volume %}, {{ entry.volume }}{% endif -%}
-      {%- if entry.pages %}, {{ entry.pages }}{% endif -%}
       {% if entry.year %} ({{ entry.year }}){% endif %}
     </div>
     {% if entry.note %}
