@@ -16,8 +16,7 @@ redirect_from:
   - /news/2026-09-17/
   - /news/2026-09/
 name_zh: 赵大志
-subtitle: I study mechanics using computers.
-description: Final-year Engineering Mechanics undergraduate at Tongji University. Research in computational mechanics, differentiable simulation, and inverse problems.
+description: Senior Engineering Mechanics undergraduate at Tongji University. Research in computational mechanics, differentiable simulation, and inverse problems.
 profile:
   align: right
   image: profile.png
@@ -34,7 +33,7 @@ latest_posts:
   enabled: false
 ---
 
-Hi! I am a final-year undergraduate majoring in Engineering Mechanics at [Tongji University](https://www.tongji.edu.cn/). I come from [Xi’an](https://en.wikipedia.org/wiki/Xi%27an), one of the oldest cities in China.
+Hi! I am a senior undergraduate majoring in Engineering Mechanics at [Tongji University](https://www.tongji.edu.cn/). I study mechanics using computers.
 
 My research focuses on **inverse problems** in computational mechanics, with two main directions: **differentiable simulation** and **generative design**. I am particularly interested in differentiating through systems involving stochasticity or discrete events, and exploring new designs through generative models.
 

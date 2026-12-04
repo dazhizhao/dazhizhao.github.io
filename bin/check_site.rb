@@ -62,7 +62,7 @@ errors << 'Unexpected selected publication contribution markers' unless home.css
 errors << 'Each selected paper must highlight Dazhi Zhao' unless selected_entries.all? { |entry| entry.at_css('.author strong') }
 %w[Keke Rui MIAS].each { |name| errors << "Missing Tongji relationship: #{name}" unless home.text.include?(name) }
 about_copy = plain.call(home.css('#about .about-copy').text)
-errors << 'Missing undergraduate introduction' unless about_copy.include?('a final-year undergraduate majoring in Engineering Mechanics at Tongji University')
+errors << 'Missing undergraduate introduction' unless about_copy.include?('a senior undergraduate majoring in Engineering Mechanics at Tongji University. I study mechanics using computers.')
 errors << 'Missing completed internship description' unless about_copy.include?('at HKUST as a research intern')
 errors << 'Outdated academic status' if home.text.match?(/third.year|currently visiting|Visiting Student|January to September/i)
 news_paths = ['/news/'] + manifest['news'].map { |item| "/news/#{item['date']}/" } + %w[/news/2026-08-28/ /news/2026-09-17/ /news/2026-09/]

@@ -99,7 +99,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       }
       assert.match(
         await page.locator("#about .about-copy").innerText(),
-        /a final-year undergraduate majoring in Engineering Mechanics at Tongji University[\s\S]*Rui Fan[\s\S]*at HKUST as a research intern/
+        /a senior undergraduate majoring in Engineering Mechanics at Tongji University\. I study mechanics using computers\.[\s\S]*Rui Fan[\s\S]*at HKUST as a research intern/
       );
       for (const title of ["Selected Publications", "Software & Projects"]) assert(state.headings.some((heading) => heading.startsWith(title)));
       if (device === "desktop") {

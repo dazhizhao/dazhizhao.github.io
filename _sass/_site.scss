@@ -14,7 +14,7 @@
   align-items: baseline;
   gap: 16px;
   font-size: 40px;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.875rem;
 
   .name-en,
   .name-zh {
@@ -27,16 +27,6 @@
     font-weight: 400;
     color: #333;
   }
-}
-
-.about-header > .desc {
-  font-family: Baskerville, "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  font-size: clamp(1.375rem, 3vw, 1.5rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.25;
-  margin: 0 0 1.4rem;
-  text-wrap: balance;
 }
 
 .selected-publications {
