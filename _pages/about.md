@@ -16,6 +16,7 @@ redirect_from:
   - /news/2026-09-17/
   - /news/2026-09/
 name_zh: 赵大志
+subtitle: I study mechanics using computers.
 description: Final-year Engineering Mechanics undergraduate at Tongji University. Research in computational mechanics, differentiable simulation, and inverse problems.
 profile:
   align: right
@@ -33,12 +34,8 @@ latest_posts:
   enabled: false
 ---
 
-Hi! I am Dazhi Zhao.
+Hi! I am a final-year undergraduate majoring in Engineering Mechanics at [Tongji University](https://www.tongji.edu.cn/). I come from [Xi’an](https://en.wikipedia.org/wiki/Xi%27an), one of the oldest cities in China.
 
-<p class="research-tagline">I study <em>mechanics</em> using computers.</p>
+My research focuses on **inverse problems** in computational mechanics, with two main directions: **differentiable simulation** and **generative design**. I am particularly interested in differentiating through systems involving stochasticity or discrete events, and exploring new designs through generative models.
 
-I am a final-year undergraduate majoring in Engineering Mechanics at [Tongji University](https://www.tongji.edu.cn/). I come from [Xi’an](https://en.wikipedia.org/wiki/Xi%27an), one of the oldest cities in China.
-
-My research focuses on **inverse problems in computational mechanics**, with two main directions: **differentiable simulation** and **generative design**. I am particularly interested in differentiating through systems involving stochasticity or discrete events, and exploring new designs through generative models.
-
-At Tongji, I am fortunate to be advised by [Prof. Keke Tang](https://aero-mech.tongji.edu.cn/e7/61/c23511a255841/page.htm) (FCM Lab) and [Prof. Rui Fan](https://www.ruirangerfan.com/) ([MIAS Group](https://mias.group/)). I was also fortunate to work with [Prof. Tianju Xue](https://ce.hkust.edu.hk/people/tian-ju-xue-xuetianju) ([CMSL Group](https://cetxue.people.ust.hk/)) at [HKUST](https://hkust.edu.hk/) as a research intern.
+At Tongji, I am fortunate to be advised by [Prof. Keke Tang](https://aero-mech.tongji.edu.cn/e7/61/c23511a255841/page.htm) (FCM Lab) and [Prof. Rui Fan](https://www.ruirangerfan.com/) ([MIAS Group](https://mias.group/)). I also had the opportunity to work with [Prof. Tianju Xue](https://ce.hkust.edu.hk/people/tian-ju-xue-xuetianju) ([CMSL Group](https://cetxue.people.ust.hk/)) at [HKUST](https://hkust.edu.hk/) as a research intern.
