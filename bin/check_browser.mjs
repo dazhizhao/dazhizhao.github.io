@@ -154,15 +154,15 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       }
     }
     if (route === "/publications/") {
-      assert.equal(await page.locator(".publication-text-entry").count(), 5);
+      assert.equal(await page.locator(".publication-text-entry").count(), 6);
       assert.equal(await page.locator("article img, article picture").count(), 0);
-      assert.equal(await page.locator(".publication-authors strong").count(), 5);
+      assert.equal(await page.locator(".publication-authors strong").count(), 6);
       await checkPublicationButtons(page.locator(".publication-text-entry"));
       await page.locator("#bibsearch").fill("material-aware");
       await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 1);
       assert(await page.locator("#zhao2026impact").isVisible());
       await page.locator("#bibsearch").fill("");
-      await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 5);
+      await page.waitForFunction(() => document.querySelectorAll("ol.bibliography > li:not(.unloaded)").length === 6);
     }
     if (!preview || route !== "/") assert(!/Differentiable Phase.Field|Shuheng|local_preview/.test(await page.content()));
     results.push({ device, route, ...state });
@@ -181,7 +181,6 @@ for (const [from, to] of [
   ["/resume", "/cv/"],
   ["/resume-json", "/cv/"],
   ["/portfolio/", "/projects/"],
-  ["/publication/2026-04-01-physics-constrained-neural-networks-for-high-fidelity-composite-failure-envelopes", "/publications/"],
   ["/news/", "/"],
   ["/news/2025-07-18/", "/"],
   ["/news/2026-01-28/", "/"],

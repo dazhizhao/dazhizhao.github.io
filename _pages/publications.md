@@ -4,8 +4,6 @@ title: Publications
 permalink: /publications/
 nav: true
 nav_order: 2
-redirect_from:
-  - /publication/2026-04-01-physics-constrained-neural-networks-for-high-fidelity-composite-failure-envelopes
 description: Publications in computational mechanics, differentiable simulation, and inverse design.
 ---
 

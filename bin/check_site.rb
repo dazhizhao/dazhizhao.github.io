@@ -39,7 +39,7 @@ end
   errors << "Missing page or redirect: #{path}" unless resolve.call(path)
 end
 publications = documents.fetch("#{site}/publications/index.html")
-expected_keys = %w[zhao2026autoregressive zhao2026impact xie2026diffusion jin2026generative zhang2026phasefield]
+expected_keys = %w[zhao2026autoregressive zhao2026impact xie2026diffusion zhang2026failure jin2026generative zhang2026phasefield]
 selected_keys = home.css('.selected-publications .row > div[id]').map { |entry| entry['id'] }
 errors << 'Selected papers are missing or out of order' unless selected_keys == %w[zhao2026autoregressive zhao2026impact xie2026diffusion]
 (home.css('.selected-publications .row > div[id]') + publications.css('.publication-text-entry')).each do |entry|
@@ -52,7 +52,7 @@ errors << 'Selected papers are missing or out of order' unless selected_keys == 
 end
 errors << 'Public bibliography is incomplete or out of order' unless publications.css('.publication-text-entry').map { |entry| entry['id'] } == expected_keys
 errors << 'Publications must have no thumbnails' unless publications.css('article img, article picture').empty?
-errors << 'Each public paper must highlight Dazhi Zhao' unless publications.css('.publication-authors strong').size == expected_keys.size
+errors << 'Each public paper must highlight Dazhi Zhao' unless publications.css('.publication-authors strong').size == 6
 errors << 'Contribution explanation must appear once beside the heading' unless home.css('#publications .equal-contribution-note').size == 1 && plain.call(home.css('#about').text).scan('† Equal contribution').size == 1
 errors << 'Missing contribution markers' unless home.css('#zhao2026impact .author sup').size == 2
 %w[Keke Rui MIAS].each { |name| errors << "Missing Tongji relationship: #{name}" unless home.text.include?(name) }
@@ -66,9 +66,6 @@ news_paths.each do |path|
   errors << "News URL must redirect home: #{path}" unless doc&.at_css('meta[http-equiv="refresh"]') && doc.at_css('link[rel="canonical"]')&.[]('href') == 'https://dazhizhao.github.io/'
 end
 errors << 'News URLs must not appear in sitemap' if File.read("#{site}/sitemap.xml").include?('/news/')
-retired_paper = '/publication/2026-04-01-physics-constrained-neural-networks-for-high-fidelity-composite-failure-envelopes'
-errors << 'Removed publication URL must stay out of the sitemap' if File.read("#{site}/sitemap.xml").include?(retired_paper)
-errors << 'Removed publication PDF must stay out of the build' if resolve.call('/assets/pdf/zhang_physics_constrained_2026.pdf')
 # Scan every production artifact, including JSON, JavaScript, XML and bibliography files.
 # This runs with the ignored local preview source still present on the developer machine.
 private_patterns = [/Differentiable Phase.Field Simulation/i, /Shuheng.{0,20}Liao/i, /Liao.{0,20}Shuheng/i, /local multiscale statistics/i, /local_preview/]
