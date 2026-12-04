@@ -1,6 +1,5 @@
 ---
 ---
-{% assign publication_data = site.data.selected_publications[entry.key] %}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -80,10 +79,6 @@
         {% assign author_is_self = false %}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
         {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
-        {%- assign author_name = author.first | append: ' ' | append: author_last_name -%}
-        {%- if publication_data.corresponding_authors contains author_name -%}
-          {%- assign author_last_html = author_last_html | append: '<sup>*</sup>' -%}
-        {%- endif -%}
         {% if site.scholar.last_name contains author_last_name %}
           {% if site.scholar.first_name contains author.first %}
             {% assign author_is_self = true %}

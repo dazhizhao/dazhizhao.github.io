@@ -58,10 +58,8 @@ errors << 'Public bibliography is incomplete or out of order' unless publication
 errors << 'Publications must have no thumbnails' unless publications.css('article img, article picture').empty?
 errors << 'Each public paper must highlight Dazhi Zhao' unless publications.css('.publication-authors strong').size == 6
 errors << 'Contribution explanation must appear once beside the heading' unless home.css('#publications .equal-contribution-note').size == 1 && plain.call(home.css('#about').text).scan('† Equal contribution').size == 1
-errors << 'Missing contribution markers' unless home.css('#zhao2026impact .author sup').map(&:text) == %w[† † *]
-selected_entries.each do |entry|
-  errors << "Missing selected publication author markers: #{entry['id']}" unless entry.at_css('.author strong') && entry.css('.author sup').any? { |sup| sup.text == '*' }
-end
+errors << 'Unexpected selected publication contribution markers' unless home.css('.selected-publications .author sup').map(&:text) == %w[† †] && home.css('#zhao2026impact .author sup').size == 2
+errors << 'Each selected paper must highlight Dazhi Zhao' unless selected_entries.all? { |entry| entry.at_css('.author strong') }
 %w[Keke Rui MIAS].each { |name| errors << "Missing Tongji relationship: #{name}" unless home.text.include?(name) }
 about_copy = plain.call(home.css('#about .about-copy').text)
 errors << 'Missing undergraduate introduction' unless about_copy.include?('a final-year undergraduate majoring in Engineering Mechanics at Tongji University')
