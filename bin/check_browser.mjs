@@ -148,8 +148,8 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
           .then((titles) => titles.map((title) => title.trim())),
         [
           "JumpGrad: Differentiable Optimization through Stochastic Mechanics",
-          "GUI for Phase-Field Fracture Simulation",
-          "Reinforcement Learning for Torque Control",
+          "Phase-Field Fracture Simulation Toolkit",
+          "Learning to Control a Robotic Manipulator",
         ]
       );
       assert(!/Details|Hackathon|Track 03/.test(await page.locator(".project-list").innerText()));

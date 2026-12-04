@@ -18,7 +18,7 @@ errors << 'Missing Software & Projects link or legacy anchor' unless projects_li
 manifest['projects'].each do |project|
   errors << "Missing original project repository: #{project['url']}" unless home.css('.projects a').any? { |link| link['href'] == project['url'] }
 end
-expected_projects = ['JumpGrad: Differentiable Optimization through Stochastic Mechanics', 'GUI for Phase-Field Fracture Simulation', 'Reinforcement Learning for Torque Control']
+expected_projects = ['JumpGrad: Differentiable Optimization through Stochastic Mechanics', 'Phase-Field Fracture Simulation Toolkit', 'Learning to Control a Robotic Manipulator']
 errors << 'Project titles or order changed' unless home.css('.project-list-title').map { |node| plain.call(node.text) } == expected_projects
 errors << 'Unexpected project Details or event label' if home.css('.projects').text.match?(/Details|Hackathon|Track 03/)
 home.css('.project-item').each do |project|

@@ -1,7 +1,7 @@
 ---
 layout: page
-title: GUI for Phase-Field Fracture Simulation
-description: The desktop interface configures and runs Julia-based phase-field fracture and fatigue benchmarks and displays mesh, damage, and displacement results.
+title: Phase-Field Fracture Simulation Toolkit
+description: A graphical interface for simulating fracture and fatigue using the phase-field method in Julia. It allows users to configure simulations, run benchmarks, and visualize numerical results.
 category: Research Software
 importance: 1
 github: https://github.com/FCMzp05/PhaseFieldFracture

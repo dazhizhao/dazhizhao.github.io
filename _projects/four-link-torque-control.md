@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Reinforcement Learning for Torque Control
-description: The project uses a mechanics simulator and soft actor-critic to train a joint-torque policy that guides a four-link manipulator to a target region.
+title: Learning to Control a Robotic Manipulator
+description: A reinforcement learning project that explores how a robotic manipulator can learn to reach target positions through direct torque control. The controller is trained using soft actor critic in a physics simulator.
 category: Reinforcement Learning
 importance: 2
 github: https://github.com/dazhizhao/Four-Link-Reinforcement-Learning-for-Torque-Control
