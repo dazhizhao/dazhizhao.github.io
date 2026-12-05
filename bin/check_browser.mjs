@@ -99,7 +99,7 @@ for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height
       }
       assert.match(
         await page.locator("#about .about-copy").innerText(),
-        /a senior undergraduate majoring in Engineering Mechanics at Tongji University\. I study mechanics using computers\.[\s\S]*Rui Fan[\s\S]*at HKUST as a research intern/
+        /a senior undergraduate majoring in Engineering Mechanics at Tongji University\. I study mechanics using computers\.[\s\S]*Rui Fan[\s\S]*I was also fortunate to work as a research intern with Prof\. Tianju Xue \(CMSL Group\) at HKUST\./
       );
       for (const title of ["Selected Publications", "Software & Projects"]) assert(state.headings.some((heading) => heading.startsWith(title)));
       if (device === "desktop") {
